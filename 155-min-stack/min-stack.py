@@ -9,12 +9,11 @@ class MinStack:
         self.stack.append(value)
         if not self.minStack or self.minStack[-1] >= value:
             self.minStack.append(value)
-        else:
-            self.minStack.append(self.minStack[-1])
         
     def pop(self) -> None:
-        self.stack.pop()
-        self.minStack.pop()
+        val = self.stack.pop()
+        if self.minStack and val == self.minStack[-1]:
+            self.minStack.pop()
 
     def top(self) -> int:
         if not self.stack:
