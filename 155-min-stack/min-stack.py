@@ -16,14 +16,10 @@ class MinStack:
             self.minStack.pop()
 
     def top(self) -> int:
-        if not self.stack:
-            return None
-        return self.stack[-1]
+        return self.stack[-1] if self.stack else None
         
     def getMin(self) -> int:
-        if not self.stack:
-            return None
-        return self.minStack[-1]
+        return self.minStack[-1] if self.minStack else None
         
 
 
