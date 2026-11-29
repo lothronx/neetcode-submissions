@@ -1,24 +1,22 @@
 class Solution:
     def decodeString(self, s: str) -> str:
         stack = []
+        res = ""
+        num = 0
 
         for char in s:
-            if char != ']':
-                stack.append(char)
+            if char.isdigit():
+                num = num * 10 + int(char)
+            elif char == '[':
+                stack.append((res, num))
+                res = ''
+                num = 0
+            elif char ==']':
+                prefix, mult = stack.pop()
+                res = prefix + res * mult
             else:
-                curr_str = ''
-                while stack[-1] != '[':
-                    curr_str = stack.pop() + curr_str
-                stack.pop()
-
-                curr_num = ''
-                while stack and stack[-1].isdigit():
-                    curr_num = stack.pop() + curr_num
-                curr_num = int(curr_num)
-                curr_str = curr_str * curr_num
-                stack.append(curr_str)
-
-        return "".join(stack)
+                res += char
+        return res
             
 
         
