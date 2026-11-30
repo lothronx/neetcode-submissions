@@ -5,10 +5,10 @@ class Solution:
 
         for char in tokens:
             if char not in op:
-                stack.append(char)
+                stack.append(int(char))
             else:
-                numRight = int(stack.pop())
-                numLeft = int(stack.pop())
+                numRight = stack.pop()
+                numLeft = stack.pop()
                 if char == '+':
                     stack.append(numLeft + numRight)
                 elif char == '-':
@@ -18,6 +18,6 @@ class Solution:
                 else:
                     stack.append(int(numLeft / numRight))
 
-        return int(stack[-1])
+        return stack[-1]
 
         
