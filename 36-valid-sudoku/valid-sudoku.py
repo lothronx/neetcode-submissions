@@ -1,8 +1,8 @@
 class Solution:
     def isValidSudoku(self, board: list[list[str]]) -> bool:
-        rows = [[] for _ in range(9)]
-        cols = [[] for _ in range(9)]
-        boxes = [[] for _ in range(9)]
+        rows = [set() for _ in range(9)]
+        cols = [set() for _ in range(9)]
+        boxes = [set() for _ in range(9)]
 
         for i in range(9):
             for j in range(9):
@@ -18,8 +18,8 @@ class Solution:
                 ):
                     return False
 
-                rows[i].append(current_num)
-                cols[j].append(current_num)
-                boxes[(i // 3) * 3 + j // 3].append(current_num)
+                rows[i].add(current_num)
+                cols[j].add(current_num)
+                boxes[(i // 3) * 3 + j // 3].add(current_num)
         
         return True
