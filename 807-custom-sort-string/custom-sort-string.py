@@ -10,8 +10,8 @@ class Solution:
             else:
                 not_seen += char
 
-        for char in order:
-            res += char * char_count[char]
+        for char, count in char_count.items():
+            res += char * count
         
         res += not_seen
 
