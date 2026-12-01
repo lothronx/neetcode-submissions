@@ -7,29 +7,16 @@ class Solution:
     def addTwoNumbers(self, l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
         dummy = ListNode()
         tail = dummy
-        carry = digit = 0
+        carry = 0
 
-        while l1 and l2:
-            carry, digit = divmod(l1.val + l2.val + carry, 10)
+        while l1 or l2 or carry:
+            v1 = l1.val if l1 else 0
+            v2 = l2.val if l2 else 0
+            carry, digit = divmod(v1 + v2 + carry, 10)
             tail.next = ListNode(digit, None)
             tail = tail.next
-            l1 = l1.next
-            l2 = l2.next
-
-        while l1:
-            carry, digit = divmod(l1.val + carry, 10)
-            tail.next = ListNode(digit, None)
-            tail = tail.next
-            l1 = l1.next
-        
-        while l2:
-            carry, digit = divmod(l2.val + carry, 10)
-            tail.next = ListNode(digit, None)
-            tail = tail.next
-            l2 = l2.next
-        
-        if carry:
-            tail.next = ListNode(carry, None)
+            l1 = l1.next if l1 else None
+            l2 = l2.next if l2 else None
         
         return dummy.next
         
