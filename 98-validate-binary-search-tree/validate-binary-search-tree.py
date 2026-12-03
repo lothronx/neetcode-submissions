@@ -9,10 +9,10 @@ class Solution:
         def valid(low, node, high):
             if not node:
                 return True
-            if not low < node.val < high:
-                return False
-            left = valid(low, node.left, node.val)
-            right = valid(node.val, node.right, high)
-            return left and right
-        
-        return valid(float('-inf'), root, float('inf'))
+            return (
+                (low < node.val < high)
+                and valid(low, node.left, node.val)
+                and valid(node.val, node.right, high)
+            )
+
+        return valid(float("-inf"), root, float("inf"))
