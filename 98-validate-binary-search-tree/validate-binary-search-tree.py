@@ -15,4 +15,4 @@ class Solution:
                 and valid(node.val, node.right, high)
             )
 
-        return valid(float("-inf"), root, float("inf"))
+        return valid(-math.inf, root, math.inf)
