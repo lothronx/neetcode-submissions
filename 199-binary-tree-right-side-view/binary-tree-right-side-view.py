@@ -13,15 +13,15 @@ class Solution:
         q = deque([root])
 
         while q:
-            level = []
-            for _ in range(len(q)):
+            length = len(q)
+            for i in range(length):
                 node = q.popleft()
-                level.append(node.val)
+                if i == length - 1:
+                    res.append(node.val)
                 if node.left:
                     q.append(node.left)
                 if node.right:
                     q.append(node.right)
-            res.append(level)
         
-        return [level[-1] for level in res]
+        return res
         
