@@ -13,7 +13,9 @@ class Solution:
         tail = ListNode()
         head = tail
         while heap:
-            _, i, node = heappop(heap)
+            new = heappop(heap)
+            i = new[1]
+            node = new[2]
             tail.next = node
             tail = node
             if node.next:
