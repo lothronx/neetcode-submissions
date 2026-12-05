@@ -11,18 +11,15 @@ class Solution:
                 heappush(heap, (node.val, i, node))
         
         tail = ListNode()
-        head = ListNode()
-        head.next = tail
+        head = tail
         while heap:
-            new = heappop(heap)
-            i = new[1]
-            node = new[2]
+            _, i, node = heappop(heap)
             tail.next = node
             tail = node
             if node.next:
                 heappush(heap, (node.next.val, i, node.next))
         
-        return head.next.next
+        return head.next
 
 
         
