@@ -3,13 +3,11 @@ class Solution:
         if len(nums) == 1:
             return nums[0]
         
-        total = [0] * len(nums)
-
-        total[0] = nums[0]
-        total[1] = max(nums[0], nums[1])
+        prev = nums[0]
+        curr = max(nums[0], nums[1])
 
         for i in range(2, len(nums)):
-            total[i] = max(total[i-1], total[i-2] + nums[i])
+            prev, curr = curr, max(curr, prev + nums[i])
         
-        return total[-1]
+        return curr
         
