@@ -5,7 +5,7 @@ class Solution:
         C = len(grid[0])
         res = 0
 
-        def dfs(r, c):
+        def bfs(r, c):
             q = deque([(r, c)])
             grid[r][c] = "0"
             while q:
@@ -18,7 +18,7 @@ class Solution:
         for r in range(R):
             for c in range(C):
                 if grid[r][c] == '1':
-                    dfs(r,c)
+                    bfs(r,c)
                     res += 1
         
         return res
