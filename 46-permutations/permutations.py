@@ -7,11 +7,13 @@ class Solution:
             if len(path) == len(nums):
                 res.append(path[:])
                 return
-            for num in nums:
-                if num not in path:
-                    path.append(num)
+            for i in range(len(nums)):
+                if not used[i]:
+                    used[i] = True
+                    path.append(nums[i])
                     backtrack(path)
                     path.pop()
+                    used[i] = False
         
         backtrack([])
 
