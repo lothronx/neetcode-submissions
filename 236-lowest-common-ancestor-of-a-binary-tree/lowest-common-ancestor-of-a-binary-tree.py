@@ -14,9 +14,9 @@ class Solution:
             if not node or res:
                 return 0
             summ = dfs(node.left) + dfs(node.right)
-            if node.val == p.val:
+            if node is p:
                 summ += 1
-            if node.val == q.val:
+            if node is q:
                 summ += 1
             if summ == 2 and res is None:
                 res = node
