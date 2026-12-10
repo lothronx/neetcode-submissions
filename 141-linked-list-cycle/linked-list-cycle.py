@@ -13,6 +13,10 @@ class Solution:
             fast = fast.next.next
             slow = slow.next
 
-            if fast is slow:
+            if fast == slow:
                 return True
+        
         return False
+
+        
+        
