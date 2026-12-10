@@ -4,11 +4,11 @@ class Solution:
 
         stack = []
 
-        for i, temp in enumerate(temperatures):
-            while stack and temp > temperatures[stack[-1]]:
-                    index = stack.pop()
-                    res[index] = i - index
-            stack.append(i)
-
+        for i, t in enumerate(temperatures):
+            while stack and t > stack[-1][1]:
+                i1, t1 = stack.pop()
+                res[i1] = i - i1
+            stack.append((i, t))
+                    
         return res
         
